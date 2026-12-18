@@ -1,6 +1,7 @@
 // Tideflip Duel （潮汐翻面决斗） entrypoint, written for the 2026-12-18 card-game bounty.
-// Every card has a DAY face and a NIGHT face; the tide flips each round and the whole
-// hand turns over with it. The playable game lives in game/ as offline static files:
+// 480 Faces, One Tide: every one of the 240 cards has a DAY face and a NIGHT face;
+// the tide flips each round and the whole hand turns over with it, every 4th round
+// is an eclipse where both faces trigger, and held cards gain flip charge. The playable game lives in game/ as offline static files:
 // a 1280x720 canvas, one stylesheet and six ES modules under game/src/ (seeded RNG,
 // the 240-card double-faced pool, the pure battle engine + 8 AI rivals, synth sound,
 // self-tests and the app UI). This program copies game/ and screenshots/ into the
@@ -45,14 +46,17 @@ const caps: DossierCaps = {
 const TIDEFLIP = {
   titleEn: 'Tideflip Duel',
   titleZh: '潮汐翻面决斗',
-  tagline: 'Every Card Flips Each Turn',
+  tagline: '480 Faces, One Tide — Every Card Flips Day/Night',
   factions: ['Tidecallers 潮汐', 'Sunforged 烈阳', 'Abyssborn 深渊', 'Thornwild 荆棘', 'Stardust 星尘', 'Ironcast 铁铸'],
   cardsPerFaction: 40,
   rarities: ['Common 120', 'Rare 66', 'Epic 36', 'Legendary 18'],
   rivals: 8,
   modes: ['campaign (8 rivals)', 'daily duel (UTC seed)', 'endless tower'],
-  systems: ['day/night double-faced cards', 'tide flip + lock cards', 'combo x3 draw / x5 surge',
-    'shield/poison/regen/strength/weaken', '240-card codex with faction filters', 'WebAudio synth'],
+  systems: ['240 cards = 480 day/night faces', 'tide flip + lock cards',
+    'eclipse rounds: both faces trigger (+1 cost)', 'flip charge: held cards +1 per flip (max +2)',
+    '3-round tide forecast', 'combo x3 draw / x5 surge',
+    'shield/poison/regen/strength/weaken', '480-face codex with faction filters',
+    'procedural faction card art', 'WebAudio synth'],
   requiredGameFiles: ['index.html', 'style.css', 'src/rng.js', 'src/cards.js', 'src/engine.js',
     'src/sound.js', 'src/selftest.js', 'src/app.js'],
   expectedScreenshots: 4,
@@ -60,14 +64,14 @@ const TIDEFLIP = {
 
 /** Rival ladder mirrored from game/src/engine.js: HP must generally climb. */
 const TIDEFLIP_RIVALS = [
-  { name: 'Mira the Ferryman', hp: 26, style: 'balanced' },
-  { name: 'Brother Solace', hp: 28, style: 'aggro' },
-  { name: 'Vera Thornmother', hp: 30, style: 'poison' },
-  { name: 'Captain Bastion', hp: 30, style: 'turtle' },
-  { name: 'Nyx of the Deep', hp: 29, style: 'poison' },
-  { name: 'Astra Starreader', hp: 32, style: 'combo' },
-  { name: 'The Twice-Turned Twins', hp: 36, style: 'flip' },
-  { name: 'The Tide Sovereign', hp: 42, style: 'combo' },
+  { name: 'Mira the Ferryman', hp: 34, style: 'balanced' },
+  { name: 'Brother Solace', hp: 37, style: 'aggro' },
+  { name: 'Vera Thornmother', hp: 40, style: 'poison' },
+  { name: 'Captain Bastion', hp: 40, style: 'turtle' },
+  { name: 'Nyx of the Deep', hp: 38, style: 'poison' },
+  { name: 'Astra Starreader', hp: 43, style: 'combo' },
+  { name: 'The Twice-Turned Twins', hp: 48, style: 'flip' },
+  { name: 'The Tide Sovereign', hp: 56, style: 'combo' },
 ] as const;
 
 /**
